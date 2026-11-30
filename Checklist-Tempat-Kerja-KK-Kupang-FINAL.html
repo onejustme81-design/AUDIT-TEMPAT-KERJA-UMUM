@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checklist Pemeriksaan Tempat Kerja (Umum) - KK Kupang</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#eef3f8;color:#17233b}
+.top{background:#165a9c;color:#fff;padding:16px}.top h1{margin:0 0 4px;font-size:19px}.top p{margin:2px 0;opacity:.92;font-size:13px}
+.wrap{max-width:980px;margin:14px auto;padding:0 12px 40px}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.07);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{font-size:12px;font-weight:700;color:#475569;display:block;margin-bottom:5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+textarea{min-height:70px;resize:vertical}
+.sec{margin-top:18px}.sec h2{background:#a8c686;color:#1a2e1a;padding:11px 12px;border-radius:10px;font-size:15px;margin:0}
+.item{border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:10px}.item b{font-size:14px;line-height:1.45;display:block}
+.meta{font-size:12px;color:#64748b;margin:4px 0 10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts button{flex:1;min-width:92px;padding:11px;border:1px solid #cbd5e1;background:#f8fafc;border-radius:10px;font-weight:700;cursor:pointer}
+.opts button.on-ya{background:#16a34a;color:#fff;border-color:#16a34a}.opts button.on-no{background:#dc2626;color:#fff;border-color:#dc2626}.opts button.on-tb{background:#64748b;color:#fff;border-color:#64748b}
+.ulas{margin-top:10px}
+.photo{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.photo label,.photo button{flex:1;min-width:140px;text-align:center;background:#165a9c;color:#fff;padding:11px;border-radius:10px;font-weight:700;cursor:pointer;border:0;font-size:13px}.photo input{display:none}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid #ddd}.thumb{position:relative}.thumb i{position:absolute;top:-7px;right:-7px;background:#dc2626;color:#fff;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;cursor:pointer;font-size:14px}
+.score{position:sticky;bottom:12px;background:#0f172a;color:#fff;border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.score b{font-size:22px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:150px;padding:13px;border-radius:12px;border:0;font-weight:800;cursor:pointer}.btn-print{background:#fff;color:#0f172a}.btn-pdf{background:#f59e0b}.btn-csv{background:#fff;color:#165a9c}.btn-reset{background:transparent;color:#fda4af;border:1px solid #fda4af!important}
+.note{font-size:12px;color:#64748b;line-height:1.6}
+@media print{.top,.score,.photo,.actions,.btnrow{display:none!important}body{background:#fff}.wrap{max-width:none;margin:0}.card{box-shadow:none}.thumbs img{width:80px;height:80px}}
+</style></head><body>
+<div class="top"><h1>FORMAT PEMERIKSAAN TEMPAT KERJA (UMUM)</h1><p>Unit Kesihatan Pekerjaan dan Alam Sekitar • Jabatan Kesihatan Negeri Kedah • JKNKED/KPAS/Tempatkerja/11/2019</p><p>Permarkahan: Ya = 1, Tidak = 0, TB = Ditolak dari jumlah denominator</p></div>
+<div class="wrap">
+<div class="card"><div class="grid">
+<div><label>Lokasi / Tempat Kerja</label><input id="lokasi" value="KLINIK KESIHATAN KUPANG"></div>
+<div><label>Tarikh Pemeriksaan</label><input id="tarikh" type="date" value="2026-09-24"></div>
+<div><label>Dilaporkan oleh (Pegawai Pemeriksa)</label><input id="pelapor" value="WAN JASMI BIN ISMAIL"></div>
+<div><label>Disahkan oleh (Ketua Unit)</label><input id="pengesah" value="DR SITI HAJAR BINTI RAMLI"></div>
+<div><label>Emel Auditor / Penerima</label><input id="emel" type="email" placeholder="emel auditor"></div>
+<div><label>Jawatan Pemeriksa</label><input value="Pegawai Keselamatan Lokasi"></div>
+</div></div>
+<div id="list"></div>
+<div class="card"><label>Rumusan / Pengesahan Pemeriksaan Tempat Kerja</label><textarea id="rumusan">KK Kupang memerlukan Alat Penggera atau Loceng Kebakaran dipasang di premis ini memandangkan terdapat pertambahan alatan yang menggunakan bekalan elektrik sedangkan tiada pendawaian semula dilakukan. Pemasangan alat penggera tersebut merupakan langkah keselamatan yang penting justeru memastikan keselamatan aset kerajaan dan nyawa anggota. Poster Dasar Keselamatan dan Kesihatan Pekerjaan perlu yang terkini.</textarea>
+<label style="margin-top:10px">Ulasan Tambahan</label><textarea id="ulasanAm" placeholder="Catatan lain..."></textarea></div>
+<div class="card" id="hantarCard"><h2 style="margin:0 0 6px;font-size:16px">Hantar Laporan</h2>
+<p class="note" style="margin:0 0 12px">Tekan Hantar Laporan — laporan PDF akan dihantar terus ke emel auditor melalui Apps Script. Tiada draf emel akan dibuka.</p>
+<div class="grid"><div><label>Emel Auditor *</label><input id="emelAuditor" type="email" oninput="document.getElementById('emel').value=this.value" placeholder="cth: auditor@jknkedah.gov.my"></div><div><label>Nama Auditor</label><input id="namaAuditor" placeholder="Nama auditor"></div></div>
+<label style="margin-top:10px">Tajuk Emel</label><input id="tajukEmel" value="Laporan Pemeriksaan Tempat Kerja (Umum) - KLINIK KESIHATAN KUPANG - 24/09/2026">
+<div class="actions" style="margin-top:12px"><button type="button" style="background:#165a9c;color:#fff" onclick="hantarPDF()">Hantar Laporan</button></div>
+<p class="note" id="hantarStatus" style="margin-top:10px"></p></div>
+<div class="score"><div><div style="font-size:12px;opacity:.8">SKOR SEMASA</div><div><b id="skorTxt">0 / 0</b> <span id="peratusTxt">0%</span> • TB: <span id="tbTxt">0</span></div></div><div class="actions"><button type="button" style="background:#165a9c;color:#fff" onclick="hantarPDF()">Hantar Laporan</button></div></div>
+<p class="note">Tandakan (/) pada yang berkenaan. Gambar akan dihantar sekali bersama laporan.</p>
+</div>
+<script>
+const DATA=[
+["A. Keselamatan Umum & Kebakaran",[
+"Dasar Keselamatan & Kesihatan Pekerjaan dipamerkan.",
+"Pelan lantai bangunan / pelan evakuasi kecemasan dipamerkan dan mudah dilihat.",
+"Alat pemadam api ada di tempatnya, mencukupi dan belum tamat tarikh luput serta mempunyai tatacara penggunaannya.",
+"Gelong hos pemadam api disediakan dan boleh digunakan dan diselia.",
+"Signage / tanda arah KELUAR di bilik mesyuarat dan pintu keluar ada dan berfungsi dengan baik.",
+"Pintu rintangan api sentiasa ditutup.",
+"Gril tingkap dan pintu kecemasan berfungsi dengan baik. Ada kunci keselamatan berhampiran dengan mudah didapati.",
+"Access door berfungsi dengan baik. Access door berfungsi dengan baik. Access door berfungsi dengan baik.",
+"Laluan keluar, tangga dan pintu kecemasan tiada halangan dan cahaya mencukupi.",
+"Penggera atau loceng kebakaran berfungsi dan berkeadaan baik.",
+"Lampu kecemasan berfungsi dan berkeadaan baik.",
+"Plug dilabel mengikut kesesuaian peralatan elektrik yang digunakan.",
+"Anak kunci dilabel/ditanda dan memenuhi tatacara keselamatan.",
+"Anak kunci disimpan didalam ruang penyimpanan yang selamat.",
+"Senarai anak kunci disimpan dengan selamat oleh pegawai yang bertanggungjawab.",
+"Buku log peminjaman kunci disediakan dan dikemaskini.",
+"Persekitaran luar tempat kerja yang bersih dan selamat."
+]],
+["B. Kawalan Hazard Fizikal",[
+"Lantai tidak licin, rata dan tiada hazard yang boleh mengundang kejadian jatuh atau near miss. Lantai tidak licin, rata dan tiada hazard yang boleh mengundang kejadian jatuh atau near miss.",
+"Permukaan siling dalam keadaan baik dan selamat.",
+"Ruangan umum kerja berkeadaan kemas, tidak bersepah dan selesa.",
+"Susunan atur peralatan berkeadaan baik, tiada over stacking terutamanya di atas almari simpanan. Susun atur peralatan berkeadaan baik, tiada overstacking terutamanya diatas almari simpanan.",
+"Semua pendawaian elektrik berkeadaan baik, tidak berselirat dan tiada wayar yang pecah atau rosak.",
+"Stor penyimpanan peralatan tersusun rapi, berkeadaan kemas, dan tiada halangan di pintu keluar.",
+"Pencahayaan disemua lokasi tempat kerja terang dan cahaya mencukupi (tiada lampu yang rosak). (Laluan : 200 lux / Workstation: 300-400lux)",
+"Pengudaraan disemua lokasi tempat kerja berkeadaan baik.",
+"Suhu dan kelembapan di persekitaran tempat kerja memuaskan. Tidak terlalu sejuk dan tidak terlalu panas. (Target suhu: 23–26 darjah celcius. Kelembapan: 40–70%)",
+"Tiada bunyi bising di persekitaran tempat kerja yang mengganggu tumpuan anggota. (Quiet level: ≤80dB)"
+]],
+["C. Hazard Kimia",[
+"Mesin fotostat mempunyai pengudaraan yang baik. (Kedudukan mesin jauh daripada anggota).",
+"Permukaan mesin fotostat bersih dan tiada tumpahan toner. Diselenggara mengikut jadual.",
+"Bahan kimia disimpan di tempat khas dan jauh daripada tempat makanan. Tiada bahan kimia berbahaya dijumpai tertumpah di luar tempat penyimpanan bahan kimia."
+]],
+["D. Hazard Biologi",[
+"Ruang kawasan kerja bebas dari lalat, lipas, tikus dan nyamuk.",
+"Sampah makanan tidak dibuang dibakul sampah ruangan kerja."
+]],
+["E. Hazard Ergonomik",[
+"Stesen kerja (workbench) dan peralatan yang digunakan sesuai dengan anggota (pekerja selesa dan tiada aduan).",
+"Tiada objek/halangan didapati diruangan kaki di bawah meja kerja.",
+"Aktiviti XBreak dilakukan oleh anggota."
+]],
+["F. Hazard Psikososial",[
+"Tiada anggota menyalah guna substans.",
+"Tiada anggota dikasari/menjadi mangsa keganasan."
+]],
+["G. Keperluan Kesihatan",[
+"Peti pertolongan cemas yang lengkap ada disediakan, ditempat mudah lihat dan mudah dicapai.",
+"Perkakas didalam peti pertolongan cemas mencukupi dan dikemaskini."
+]]];
+const PRESET={"A. Keselamatan Umum & Kebakaran":["0","1","1","TB","0","TB","TB","TB","1","TB","1","0","1","1","1","1","1"],"B. Kawalan Hazard Fizikal":["1","1","1","1","1","1","1","1","1","1"],"C. Hazard Kimia":["1","1","1"],"D. Hazard Biologi":["1","1"],"E. Hazard Ergonomik":["1","1","1"],"F. Hazard Psikososial":["1","1"],"G. Keperluan Kesihatan":["1","1"]};
+const PRESET_ULAS={"A. Keselamatan Umum & Kebakaran":["Tiada poster yang terkini. Yang ada 2024 (warna coklat)","","Telah diselenggara dan mencukupi dan belum tamat tarikh luput serta tarikh luput terkini adalah pada 23/4/2027","","Tiada signage/tanda arah keluar di Bilik Mesyuarat","","","","","Tiada penggera atau Loceng Kebakaran di KK Kupang. Perlu pemasangan penggera kebakaran tersebut kerana KK Kupang merupakan KK type 2 serta banyak kelengkapan menggunakan elektrik","","Masih ada suis atau plug yang masih belum dilabel","","","","","",""]};
+let photos={};
+function render(){
+ let html=""; DATA.forEach(([sec,items],si)=>{
+  html+=`<div class="sec card"><h2>${sec}</h2>`;
+  items.forEach((txt,ii)=>{
+   let key=si+"-"+ii; let preset=(PRESET[sec]||[])[ii]||""; let ulas=((PRESET_ULAS[sec]||[])[ii]||"");
+   html+=`<div class="item" data-key="${key}"><b>${ii+1}. ${txt}</b><div class="meta">${sec}</div>
+   <div class="opts"><button data-v="1" class="${preset==="1"?"on-ya":""}" onclick="setVal(this,'1')">Ya (1)</button><button data-v="0" class="${preset==="0"?"on-no":""}" onclick="setVal(this,'0')">Tidak (0)</button><button data-v="TB" class="${preset==="TB"?"on-tb":""}" onclick="setVal(this,'TB')">TB</button></div>
+   <div class="ulas"><label>Ulasan</label><textarea placeholder="Ulasan...">${ulas}</textarea></div>
+   <div class="photo"><label>📷 Ambil Gambar<input type="file" accept="image/*" capture="environment" onchange="addPhoto(event,'${key}')"></label><label>🖼️ Upload Gambar<input type="file" accept="image/*" multiple onchange="addPhoto(event,'${key}')"></label><button type="button" onclick="clearPhoto('${key}')">Padam Gambar</button></div><div class="thumbs" id="th-${key}"></div></div>`;
+  }); html+=`</div>`;
+ });
+ document.getElementById('list').innerHTML=html; calc();
+}
+function setVal(btn,v){let item=btn.closest('.item'); item.querySelectorAll('.opts button').forEach(b=>b.className=''); if(v==='1')btn.className='on-ya'; if(v==='0')btn.className='on-no'; if(v==='TB')btn.className='on-tb'; item.dataset.val=v; calc();}
+function addPhoto(e,key){let files=e.target.files; if(!files) return; if(!photos[key])photos[key]=[]; [...files].forEach(f=>{let r=new FileReader(); r.onload=()=>{photos[key].push(r.result); drawPhoto(key)}; r.readAsDataURL(f)}); e.target.value='';}
+function drawPhoto(key){let el=document.getElementById('th-'+key); if(!el) return; el.innerHTML=(photos[key]||[]).map((src,i)=>`<span class="thumb"><img src="${src}"><i onclick="delPhoto('${key}',${i})">×</i></span>`).join('');}
+function delPhoto(key,i){photos[key].splice(i,1); drawPhoto(key);} function clearPhoto(key){photos[key]=[]; drawPhoto(key);}
+function calc(){let ya=0,den=0,tb=0; document.querySelectorAll('.item').forEach(it=>{let b=it.querySelector('.opts button.on-ya, .opts button.on-no, .opts button.on-tb'); let v=b? (b.dataset.v):''; if(v==='1'){ya++;den++;} else if(v==='0'){den++;} else if(v==='TB'){tb++;}}); let pct=den?Math.round(ya/den*1000)/10:0; document.getElementById('skorTxt').textContent=ya+' / '+den; document.getElementById('peratusTxt').textContent=pct+'%'; document.getElementById('tbTxt').textContent=tb;}
+function resetAll(){photos={}; render();}
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-toUEVocVWHeqnC1U3g7I8WB_SOdZr8FKYwuN2QczAdKVrl_jNINUS8H85epw56vrVw/exec";
+function syncEmel(){var a=document.getElementById('emelAuditor'); var b=document.getElementById('emel'); if(a&&b){ if(a.value) b.value=a.value; else if(b.value) a.value=b.value; } }
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function buildReportHtml(){
+  var rows=''; var n=1;
+  document.querySelectorAll('.item').forEach(function(it){
+    var b=it.querySelector('.opts button.on-ya, .opts button.on-no, .opts button.on-tb');
+    var v=b?b.dataset.v:''; var txt=it.querySelector('b').innerText; var ul=it.querySelector('textarea').value;
+    var key=it.dataset.key; var imgs=(photos[key]||[]).map(function(src){return '<img src="'+src+'" style="width:220px;margin:4px">';}).join('');
+    rows+='<tr><td>'+(n++)+'</td><td>'+esc(it.querySelector('.meta').innerText)+'</td><td>'+esc(txt)+'</td><td style="text-align:center"><b>'+esc(v)+'</b></td><td>'+esc(ul)+'</td></tr>';
+    if(imgs) rows+='<tr><td colspan="5">'+imgs+'</td></tr>';
+  });
+  return '<h2>Laporan Pemeriksaan Tempat Kerja (Umum) - KLINIK KESIHATAN KUPANG</h2>'
+  +'<p>Lokasi: '+esc(document.getElementById('lokasi').value)+' | Tarikh: '+esc(document.getElementById('tarikh').value)
+  +' | Dilaporkan oleh: '+esc(document.getElementById('pelapor').value)
+  +' | Disahkan oleh: '+esc(document.getElementById('pengesah').value)+'</p>'
+  +'<p><b>Skor: '+esc(document.getElementById('skorTxt').textContent)+' ('+esc(document.getElementById('peratusTxt').textContent)+') | TB: '+esc(document.getElementById('tbTxt').textContent)+'</b></p>'
+  +'<h3>Rumusan</h3><p>'+esc(document.getElementById('rumusan').value)+'</p><p>'+esc(document.getElementById('ulasanAm').value)+'</p>'
+  +'<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%"><tr><th>Bil</th><th>Seksyen</th><th>Perkara</th><th>Skor</th><th>Ulasan</th></tr>'+rows+'</table>';
+}
+async function hantarPDF(){
+  syncEmel();
+  var emel=(document.getElementById('emelAuditor').value||'').trim();
+  var st=document.getElementById('hantarStatus');
+  if(!emel || !emel.includes('@')){ st.textContent='Sila isi Emel Auditor yang sah dahulu.'; st.style.color='#dc2626'; document.getElementById('emelAuditor').focus(); return; }
+  var btns=document.querySelectorAll('button[onclick="hantarPDF()"]');
+  btns.forEach(function(b){b.disabled=true; b.textContent='Menghantar... Sila tunggu';});
+  st.textContent='Menghantar... Sila tunggu, jangan tekan 2 kali.'; st.style.color='#165a9c';
+  var html=buildReportHtml();
+  var payload={type:'tempat_kerja', to:emel, email:emel, auditorEmail:emel, subject:document.getElementById('tajukEmel').value, title:document.getElementById('tajukEmel').value, html:html, reportHtml:html, lokasi:document.getElementById('lokasi').value, tarikh:document.getElementById('tarikh').value, skor:document.getElementById('skorTxt').textContent, peratus:document.getElementById('peratusTxt').textContent, rumusan:document.getElementById('rumusan').value, ulasanAm:document.getElementById('ulasanAm').value, pelapor:document.getElementById('pelapor').value, pengesah:document.getElementById('pengesah').value};
+  try{
+    await fetch(APPS_SCRIPT_URL,{method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)});
+    st.textContent='Dihantar! Semak emel auditor dalam 1-2 minit. Kalau tiada, semak Spam / Junk auditor.'; st.style.color='#15803d';
+  }catch(e){
+    st.textContent='Ralat menghantar. Semak Apps Script: Who has access = Anyone, dan Deploy > Manage deployments > New version.'; st.style.color='#dc2626';
+  }
+  btns.forEach(function(b){b.disabled=false; b.textContent='Hantar Laporan';});
+}
+render();
+</script><!-- KOD APPS SCRIPT TERSEMBUNYI - TAK NAMPAK KAT BORANG
+Cara guna: buka fail ni dalam Notepad / VS Code, cari 'KOD APPS SCRIPT TERSEMBUNYI', salin kod bawah ni, tampal dalam script.google.com projek yang sama, Deploy > Manage deployments > New version > Who has access: Anyone.
+HTML ni sendiri tak boleh jalan kod Apps Script - kod ni mesti deploy kat Google dulu, baru butang Hantar Laporan boleh hantar emel.
+// Kod Apps Script - Laporan Pemeriksaan Tempat Kerja (Umum) KK Kupang
+// Tampal dalam projek Apps Script yang SAMA, kemudian Deploy > Manage deployments > Edit > New version
+// URL kekal sama, tak perlu tukar dalam HTML.
+function doPost(e){
+  try{
+    var d = JSON.parse(e.postData.contents);
+    var to = d.to || d.email || d.auditorEmail;
+    var subject = d.subject || d.title || 'Laporan Pemeriksaan Tempat Kerja - KK Kupang';
+    var html = d.html || d.reportHtml || '';
+    // PDF dari HTML laporan
+    var blob = Utilities.newBlob(html, 'text/html').getAs('application/pdf').setName('Laporan-Pemeriksaan-Tempat-Kerja-KK-Kupang.pdf');
+    MailApp.sendEmail({to: to, subject: subject, htmlBody: html + '<p><br>Laporan PDF dilampirkan.</p>', attachments: [blob]});
+    return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
+  }catch(err){
+    return ContentService.createTextOutput(JSON.stringify({ok:false, error:String(err)})).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+function doGet(){ return ContentService.createTextOutput('OK - Tempat Kerja KK Kupang'); }
+
+KOD APPS SCRIPT TAMAT -->
+</body></html>
